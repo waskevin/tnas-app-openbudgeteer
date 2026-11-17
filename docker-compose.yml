@@ -1,0 +1,9 @@
+services:
+  openbudgeteer:
+    image: 
+axelander/openbudgeteer
+:
+pre-release
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
