@@ -45,7 +45,6 @@ docker run -d --name openbudgeteer --restart unless-stopped -e TZ=Asia/Shanghai 
 - 上游：https://github.com/TheAxelander/OpenBudgeteer
 - 镜像：https://hub.docker.com/r/axelander/openbudgeteer
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
