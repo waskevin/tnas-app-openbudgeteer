@@ -4,7 +4,7 @@ OpenBudgeteer  是面向 TerraMaster TOS 的应用说明与部署文档。
 
 ## 应用简介
 
-OpenBudgeteer 是一个可在自有 NAS 上运行的容器应用。
+OpenBudgeteer 是个人预算、账户和支出跟踪应用，可在自有 NAS 上运行并通过 Web 界面管理家庭财务记录。
 
 - 上游项目：https://github.com/TheAxelander/OpenBudgeteer
 - Docker 镜像：axelander/openbudgeteer:pre-release
