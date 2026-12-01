@@ -6,6 +6,8 @@ OpenBudgeteer  是面向 TerraMaster TOS 的应用说明与部署文档。
 
 OpenBudgeteer 是个人预算、账户和支出跟踪应用，可在自有 NAS 上运行并通过 Web 界面管理家庭财务记录。
 
+本编排按上游配置拆分为应用、MariaDB 和 Redis 三个服务：Web 端口映射为 NAS `10082`，数据库持久化到 `openbudgeteer_db:/var/lib/mysql`，Redis 持久化到 `openbudgeteer_redis:/data`。安装时必须在 TOS 应用设置中提供 `OPENBUDGETEER_DB_PASSWORD` 和 `OPENBUDGETEER_ROOT_PASSWORD`，不使用仓库内置默认密码。
+
 - 上游项目：https://github.com/TheAxelander/OpenBudgeteer
 - Docker 镜像：axelander/openbudgeteer:pre-release
 - 项目仓库：https://github.com/waskevin/tnas-app-openbudgeteer
