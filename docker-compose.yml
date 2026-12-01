@@ -1,6 +1,55 @@
+networks:
+  openbudgeteer_internal:
+
 services:
   openbudgeteer:
     image: axelander/openbudgeteer:pre-release
     restart: unless-stopped
+    ports:
+      - "10082:8080"
     environment:
       TZ: Asia/Shanghai
+      CONNECTION_PROVIDER: mariadb
+      CONNECTION_SERVER: db
+      CONNECTION_PORT: "3306"
+      CONNECTION_DATABASE: openbudgeteer
+      CONNECTION_USER: openbudgeteer
+      CONNECTION_PASSWORD: ${OPENBUDGETEER_DB_PASSWORD:?set in TOS app settings}
+      CONNECTION_ROOT_PASSWORD: ${OPENBUDGETEER_ROOT_PASSWORD:?set in TOS app settings}
+      CONNECTION_REDIS_SERVER: redis
+      CONNECTION_REDIS_PORT: "6379"
+      CONNECTION_REDIS_USER: ""
+      CONNECTION_REDIS_PASSWORD: ""
+      CONNECTION_REDIS_PREFIX: openbudgeteer
+      APPSETTINGS_CULTURE: en-US
+      APPSETTINGS_THEME: solar
+    depends_on:
+      - db
+    networks:
+      - openbudgeteer_internal
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - openbudgeteer_redis:/data
+    networks:
+      - openbudgeteer_internal
+
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: openbudgeteer
+      MARIADB_USER: openbudgeteer
+      MARIADB_PASSWORD: ${OPENBUDGETEER_DB_PASSWORD:?set in TOS app settings}
+      MARIADB_ROOT_PASSWORD: ${OPENBUDGETEER_ROOT_PASSWORD:?set in TOS app settings}
+    volumes:
+      - openbudgeteer_db:/var/lib/mysql
+    networks:
+      - openbudgeteer_internal
+
+volumes:
+  openbudgeteer_db:
+  openbudgeteer_redis:
