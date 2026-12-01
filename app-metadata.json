@@ -8,5 +8,5 @@
     "linux/amd64",
     "linux/arm64"
   ],
-  "description": "OpenBudgeteer container application prepared for TerraMaster TOS"
+  "description": "Personal budgeting, account and expense tracking application for TerraMaster TOS"
 }
